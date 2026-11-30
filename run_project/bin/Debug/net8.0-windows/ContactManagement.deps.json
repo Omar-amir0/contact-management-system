@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "ContactManagement/1.0.0": {
+        "dependencies": {
+          "FSharp.Core": "8.0.403"
+        },
+        "runtime": {
+          "ContactManagement.dll": {}
+        }
+      },
+      "FSharp.Core/8.0.403": {
+        "runtime": {
+          "lib/netstandard2.1/FSharp.Core.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.4.324.52602"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ContactManagement/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "FSharp.Core/8.0.403": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ldNIn4IksrJL/X3rF4R/y9pa3RmwkcGYQ3xFMdbJj8dJ9Q49J735m6sMy3MbCK9gj3YoCsxlyFeExCiNDy3gHQ==",
+      "path": "fsharp.core/8.0.403",
+      "hashPath": "fsharp.core.8.0.403.nupkg.sha512"
+    }
+  }
+}
