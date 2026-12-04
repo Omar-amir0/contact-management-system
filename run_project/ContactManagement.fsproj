@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ============================================================
+       ContactManagement.fsproj
+       Project file: tells the .NET SDK this is an F# Windows Forms
+       (WinExe) desktop application.
+
+       OutputType      = WinExe      -> a desktop app, no console window
+       TargetFramework = net8.0-windows -> .NET 8 + Windows-only APIs (WinForms)
+       UseWindowsForms = true        -> brings in System.Windows.Forms
+       RollForward     = LatestMajor -> runs on a newer .NET runtime if the
+                                        .NET 8 runtime is not installed
+       ============================================================ -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>ContactManagement</RootNamespace>
+    <AssemblyName>ContactManagement</AssemblyName>
+    <RollForward>LatestMajor</RollForward>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- We list the .fs files ourselves, in the order the compiler must see them. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <!-- F# compiles files top to bottom: a file can only use things
+       defined in a file ABOVE it. That is why the order matters:
+       data/functions first, then the UI, then the entry point. -->
+  <ItemGroup>
+    <Compile Include="ContactStore.fs" />
+    <Compile Include="MainForm.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+</Project>
