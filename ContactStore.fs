@@ -110,3 +110,45 @@ let all (store: Store) : Contact list =
     |> Map.toList
     |> List.map snd
     |> List.sortBy (fun c -> c.Name)
+
+/// ------------------------------------------------------------
+/// 9) SEARCH - the "functional programming" part
+///
+/// `searchWith` takes a FUNCTION (Contact -> bool) as a parameter.
+/// That is a first-class function: functions are values, they can
+/// be passed to other functions. List.filter applies it to every
+/// contact and keeps the ones that return true.
+///
+/// Because the predicate is a parameter, the same search function
+/// works for any field - name, phone, email, or anything later.
+/// ------------------------------------------------------------
+let searchWith (predicate: Contact -> bool) (store: Store) : Contact list =
+    store
+    |> Map.toList
+    |> List.map snd
+    |> List.filter predicate
+    |> List.sortBy (fun c -> c.Name)
+
+/// Search by name (part of the name is enough).
+let searchByName (term: string) (store: Store) : Contact list =
+    let t = trim term
+    if t = "" then all store
+    else searchWith (fun c -> contains t c.Name) store
+
+/// Search by phone number (part of the number is enough).
+let searchByPhone (term: string) (store: Store) : Contact list =
+    let t = trim term
+    if t = "" then all store
+    else searchWith (fun c -> contains t c.Phone) store
+
+/// Which field the user wants to search in.
+/// A discriminated union: a value that is exactly one of these cases.
+type SearchMode =
+    | ByName
+    | ByPhone
+
+/// One search entry point: pattern matching picks the right function.
+let search (mode: SearchMode) (term: string) (store: Store) : Contact list =
+    match mode with
+    | ByName  -> searchByName term store
+    | ByPhone -> searchByPhone term store
