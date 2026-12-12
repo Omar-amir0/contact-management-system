@@ -62,3 +62,31 @@ let validate (name: string) (phone: string) (email: string) : Result<unit, strin
 let private nextId (store: Store) : int =
     if Map.isEmpty store then 1
     else (store |> Map.toList |> List.map fst |> List.max) + 1
+/// ------------------------------------------------------------
+/// 5) ADD  (creates a new Contact and a new Map)
+/// ------------------------------------------------------------
+let add (name: string) (phone: string) (email: string) (store: Store) : Result<Store, string> =
+    match validate name phone email with
+    | Error message -> Error message
+    | Ok () ->
+        let contact = {
+            Id    = nextId store
+            Name  = trim name
+            Phone = trim phone
+            Email = trim email
+        }
+        // Map.add returns a NEW map that contains the old entries plus this one.
+        Ok (Map.add contact.Id contact store)
+
+/// ------------------------------------------------------------
+/// 6) UPDATE  (replaces the contact that has the same Id)
+/// Pattern matching on Option: Some = found, None = not found.
+/// ------------------------------------------------------------
+let update (contact: Contact) (store: Store) : Result<Store, string> =
+    match validate contact.Name contact.Phone contact.Email with
+    | Error message -> Error message
+    | Ok () ->
+        match Map.tryFind contact.Id store with
+        | None -> Error "That contact no longer exists."
+        | Some _ -> Ok (Map.add contact.Id contact store)
+
