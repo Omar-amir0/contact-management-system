@@ -90,3 +90,23 @@ let update (contact: Contact) (store: Store) : Result<Store, string> =
         | None -> Error "That contact no longer exists."
         | Some _ -> Ok (Map.add contact.Id contact store)
 
+
+/// ------------------------------------------------------------
+/// 7) DELETE
+/// Map.remove returns a new Map without that key. If the key is
+/// not there, the returned Map is simply unchanged.
+/// ------------------------------------------------------------
+let delete (id: int) (store: Store) : Store = Map.remove id store
+
+/// ------------------------------------------------------------
+/// 8) READ
+/// ------------------------------------------------------------
+/// Find one contact by Id. Returns Option<Contact>.
+let findById (id: int) (store: Store) : Contact option = Map.tryFind id store
+
+/// Every contact, sorted by name.
+let all (store: Store) : Contact list =
+    store
+    |> Map.toList
+    |> List.map snd
+    |> List.sortBy (fun c -> c.Name)
